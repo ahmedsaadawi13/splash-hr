@@ -278,6 +278,11 @@ class PayrollController extends Controller {
         }
 
         // Check authorization
+        if ($user['role'] !== 'platform_admin' && $payslip['tenant_id'] != $this->tenantId()) {
+            $this->flash('error', 'Payslip not found.');
+            $this->redirect('/dashboard');
+        }
+
         if ($user['role'] === 'employee' && $payslip['employee_id'] != $user['employee_id']) {
             $this->flash('error', 'Unauthorized access.');
             $this->redirect('/dashboard');
