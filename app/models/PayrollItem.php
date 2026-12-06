@@ -42,7 +42,7 @@ class PayrollItem extends Model {
                        e.employee_code, e.first_name, e.last_name, e.bank_name, e.bank_account_number,
                        d.name as department_name,
                        jt.title as job_title_name,
-                       pr.month, pr.year, pr.pay_date
+                       pr.month, pr.year, pr.pay_date, pr.tenant_id
                 FROM payroll_items pi
                 INNER JOIN employees e ON pi.employee_id = e.id
                 INNER JOIN payroll_runs pr ON pi.payroll_run_id = pr.id
